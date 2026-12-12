@@ -1,7 +1,7 @@
 {
   "name": "@ottimo/components",
-  "version": "0.2.0",
-  "description": "Ottimo design system: standalone aloe-themed React components with scoped CSS and design tokens",
+  "version": "0.3.0",
+  "description": "Ottimo design system: standalone aloe-themed React components (app + site UI) with scoped CSS and design tokens",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -26,6 +26,7 @@
     "./feedback": "./src/styles/feedback.css",
     "./navigation": "./src/styles/navigation.css",
     "./data": "./src/styles/data.css",
+    "./site": "./src/styles/site.css",
     "./package.json": "./package.json"
   },
   "files": [

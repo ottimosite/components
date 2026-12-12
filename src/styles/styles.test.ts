@@ -15,6 +15,7 @@ const standaloneFiles = [
   'feedback.css',
   'navigation.css',
   'data.css',
+  'site.css',
 ]
 
 describe('standalone stylesheet contract', () => {
@@ -60,6 +61,18 @@ describe('standalone stylesheet contract', () => {
     }
     expect(all).not.toMatch(/animation:[^;]*background/)
     expect(read('scope.css')).toContain('prefers-reduced-motion: reduce')
+  })
+
+  it('site layer is prefixed, layered and in both bundles', () => {
+    const site = read('site.css')
+    expect(site).toContain('.ottimo-site-header')
+    expect(site).toContain('.ottimo-cta-band')
+    expect(site).toContain('var(--ottimo-font-display)')
+    expect(read('index.css')).toContain('site.css')
+    expect(read('full.css')).toContain('site.css')
+    const tokens = read('tokens.css')
+    expect(tokens).toContain('--ottimo-font-display:')
+    expect(tokens).toContain('--ottimo-container-site:')
   })
 
   it('page heading is styled without app globals', () => {
