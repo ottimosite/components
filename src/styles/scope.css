@@ -1,0 +1,101 @@
+/* Scoped foundation: everything a standalone consumer needs, and
+ * nothing that leaks into the host page.
+ *
+ * - `.ottimo-scope` (or <OttimoScope>) establishes Ottimo typography and
+ *   colour for a subtree. Components also carry their own font/colour,
+ *   so the wrapper is recommended, not required.
+ * - `.ottimo` is the root marker every component renders. Box-sizing,
+ *   focus and reduced-motion rules are scoped to it (and to the legacy
+ *   component classes, for hand-written markup in existing apps).
+ * - No `*`, `html`, `body`, bare-element or `#root` selectors live
+ *   here. The old global foundation is opt-in via `@ottimo/components/base`
+ *   or the `@ottimo/components/styles/full` bundle.
+ */
+
+@layer ottimo.base {
+  .ottimo-scope {
+    font-family: var(--ottimo-font-sans);
+    color: var(--ottimo-text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .ottimo-scope[data-ottimo-theme='deep'] {
+    background: var(--ottimo-gradient-deep);
+    color: var(--ottimo-text);
+  }
+
+  .ottimo,
+  .ottimo *,
+  .ottimo *::before,
+  .ottimo *::after,
+  .ottimo-scope *,
+  .ottimo-scope *::before,
+  .ottimo-scope *::after {
+    box-sizing: border-box;
+  }
+
+  .ottimo {
+    font-family: var(--ottimo-font-sans);
+  }
+
+  .ottimo :where(button, input, select, textarea) {
+    font: inherit;
+  }
+
+  .ottimo :where(h1, h2, h3, h4, p) {
+    overflow-wrap: break-word;
+  }
+
+  .ottimo-scope ::selection,
+  .ottimo::selection {
+    background: var(--ottimo-lime);
+    color: var(--ottimo-forest);
+  }
+
+  /* One visible focus treatment for every Ottimo interactive element,
+     including legacy hand-written `.btn` markup. */
+  :where(.ottimo, .btn, .tab, .icon-button, .input, .textarea, .select):focus-visible,
+  .ottimo :where(a, button, input, select, textarea, summary):focus-visible,
+  .ottimo-scope :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: var(--ottimo-focus-width) solid var(--ottimo-focus-color);
+    outline-offset: var(--ottimo-focus-offset);
+    box-shadow: var(--ottimo-focus-halo);
+  }
+
+  /* Decorative rosette geometry, usable as a backdrop accent:
+     <div class="ottimo-rosette" aria-hidden="true" /> */
+  .ottimo-rosette {
+    border-radius: 50%;
+    background: var(--ottimo-gradient-rosette);
+    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 72%);
+    mask-image: radial-gradient(closest-side, #000 62%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .ottimo-rosette-mark {
+    display: inline-block;
+    flex: 0 0 auto;
+    color: var(--ottimo-green-dark);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ottimo,
+    .ottimo *,
+    .ottimo *::before,
+    .ottimo *::after,
+    .ottimo-scope *,
+    .btn,
+    .tab,
+    .switch-track,
+    .switch-track::after,
+    .progress > span,
+    .skeleton,
+    .modal,
+    .modal-backdrop {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

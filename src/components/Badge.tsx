@@ -16,5 +16,5 @@ export interface BadgeProps {
 }
 
 export function Badge({ children, tone = 'neutral' }: BadgeProps) {
-  return <span className={`badge badge-${tone}`}>{children}</span>
+  return <span className={`ottimo badge badge-${tone}`}>{children}</span>
 }

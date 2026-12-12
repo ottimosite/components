@@ -9,7 +9,7 @@ export interface BreadcrumbsProps {
 
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
-    <nav className="breadcrumbs" aria-label="Breadcrumb">
+    <nav className="ottimo breadcrumbs" aria-label="Breadcrumb">
       <ol>
         {items.map((item, index) => {
           const isLast = index === items.length - 1

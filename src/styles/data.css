@@ -1,93 +1,128 @@
-/* Data tables and the modal shell. */
+/* Data tables and the modal shell.
+ * Modal entrance is opacity/transform only. */
 
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-}
+@layer ottimo.components {
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--ottimo-font-sans);
+    color: var(--ottimo-text);
+  }
 
-.data-table caption {
-  padding-bottom: 12px;
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  text-align: left;
-}
+  .data-table caption {
+    padding-bottom: 12px;
+    color: var(--ottimo-text-muted);
+    font-size: var(--ottimo-text-sm);
+    text-align: left;
+  }
 
-.data-table th,
-.data-table td {
-  padding: 14px 12px;
-  border-bottom: 1px solid var(--color-line);
-  text-align: left;
-  vertical-align: top;
-}
+  .data-table th,
+  .data-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--ottimo-line);
+    text-align: left;
+    vertical-align: top;
+  }
 
-.data-table thead th {
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
+  .data-table thead th {
+    color: var(--ottimo-text-muted);
+    font-size: var(--ottimo-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
 
-.data-table tbody td {
-  color: var(--color-ink-soft);
-  font-size: var(--text-body);
-}
+  .data-table tbody td {
+    color: var(--ottimo-text-soft);
+    font-size: var(--ottimo-text-body);
+  }
 
-.data-table tbody tr:hover {
-  background: var(--color-surface-muted);
-}
+  .data-table tbody tr:hover {
+    background: var(--ottimo-gel);
+  }
 
-.data-table strong {
-  color: var(--color-forest);
-}
+  .data-table strong {
+    color: var(--ottimo-heading);
+  }
 
-.data-table a {
-  color: var(--color-green-dark);
-  font-weight: 850;
-}
+  .data-table a {
+    color: var(--ottimo-accent);
+    font-weight: 850;
+  }
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: rgba(18, 61, 46, 0.45);
-}
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgb(7 35 26 / 0.52);
+    animation: ottimo-fade-in var(--ottimo-motion-standard) var(--ottimo-ease);
+  }
 
-.modal {
-  width: min(100%, 560px);
-  max-height: calc(100vh - 48px);
-  overflow: auto;
-  padding: 24px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-modal);
-}
+  .modal {
+    width: min(100%, 560px);
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    padding: 24px;
+    border: 1px solid var(--ottimo-line);
+    border-radius: var(--ottimo-radius-2xl);
+    background: var(--ottimo-gradient-gel), var(--ottimo-surface-raised);
+    color: var(--ottimo-text);
+    font-family: var(--ottimo-font-sans);
+    box-shadow: var(--ottimo-shadow-modal);
+    animation: ottimo-modal-in var(--ottimo-motion-standard) var(--ottimo-ease);
+  }
 
-.modal__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
+  @keyframes ottimo-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 
-.modal__title {
-  margin: 0;
-  color: var(--color-forest);
-  font: normal 1.6rem/1.1 var(--font-sans);
-  letter-spacing: -0.03em;
-}
+  @keyframes ottimo-modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
 
-.modal__description {
-  margin: 8px 0 0;
-  color: var(--color-ink-soft);
-}
+  .modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
 
-.modal__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 24px;
+  .modal__title {
+    margin: 0;
+    color: var(--ottimo-heading);
+    font: 800 1.6rem/1.1 var(--ottimo-font-sans);
+    letter-spacing: -0.03em;
+  }
+
+  .modal__description {
+    margin: 8px 0 0;
+    color: var(--ottimo-text-soft);
+    line-height: 1.55;
+  }
+
+  .modal__body {
+    margin-top: 16px;
+    line-height: 1.55;
+  }
+
+  .modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+  }
 }

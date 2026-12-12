@@ -1,5 +1,12 @@
+/* Standalone bundle: tokens + scoped foundation + components.
+ * Safe to import into any project — no global resets, no bare-element
+ * selectors, no reliance on app globals. Full-page Ottimo apps that
+ * want the old global foundation should import
+ * `@ottimo/components/styles/full` instead. */
+@layer ottimo.tokens, ottimo.base, ottimo.components, ottimo.utilities;
+
 @import './tokens.css';
-@import './base.css';
+@import './scope.css';
 @import './shared-components.css';
 @import './components.css';
 @import './forms.css';

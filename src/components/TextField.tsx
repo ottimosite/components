@@ -15,7 +15,7 @@ export function TextField({ label, hint, error, id, className = '', ...props }: 
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined
 
   return (
-    <div className="field">
+    <div className="ottimo field">
       <label className="field-label" htmlFor={inputId}>{label}</label>
       <input
         id={inputId}

@@ -11,14 +11,14 @@ export function Progress({ value, label = 'Progress', children }: ProgressProps)
 
   return (
     <div
-      className="progress"
+      className="ottimo progress"
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={bounded}
     >
-      <span aria-hidden="true" style={{ width: `${bounded}%` }} />
+      <span aria-hidden="true" style={{ transform: `scaleX(${bounded / 100})` }} />
       {children}
     </div>
   )

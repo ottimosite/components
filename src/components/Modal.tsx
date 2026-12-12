@@ -72,7 +72,7 @@ export function Modal({ open, onClose, title, description, children, footer, clo
 
   return createPortal(
     <div
-      className="modal-backdrop"
+      className="ottimo modal-backdrop"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onCloseRef.current()
       }}

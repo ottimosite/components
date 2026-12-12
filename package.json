@@ -1,7 +1,7 @@
 {
   "name": "@ottimo/components",
-  "version": "0.1.0",
-  "description": "Design system and shared React components for Ottimo",
+  "version": "0.2.0",
+  "description": "Ottimo design system: standalone aloe-themed React components with scoped CSS and design tokens",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -15,7 +15,10 @@
       "import": "./dist/index.js"
     },
     "./styles": "./src/styles/index.css",
+    "./styles.css": "./src/styles/index.css",
+    "./styles/full": "./src/styles/full.css",
     "./tokens": "./src/styles/tokens.css",
+    "./scope": "./src/styles/scope.css",
     "./base": "./src/styles/base.css",
     "./shared": "./src/styles/shared-components.css",
     "./components": "./src/styles/components.css",
@@ -27,14 +30,16 @@
   },
   "files": [
     "dist",
-    "src/styles"
+    "src/styles",
+    "!src/styles/*.test.ts"
   ],
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts --external react --external react-dom --clean",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "storybook": "storybook dev -p 6008",
-    "storybook:build": "storybook build"
+    "storybook:build": "storybook build",
+    "test:consumer": "node scripts/consumer-smoke.mjs"
   },
   "peerDependencies": {
     "react": "^19.1.1",

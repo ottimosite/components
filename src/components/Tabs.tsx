@@ -42,7 +42,7 @@ export function Tabs({ tabs, defaultTab, value, onChange, ariaLabel = 'Tabs' }: 
   }
 
   return (
-    <div>
+    <div className="ottimo">
       <div className="tabs" role="tablist" aria-label={ariaLabel} onKeyDown={onKeyDown}>
         {tabs.map((tab, index) => {
           const selected = tab.id === active

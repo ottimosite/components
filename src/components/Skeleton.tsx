@@ -11,5 +11,5 @@ export function Skeleton({ width, height, className = '', circle = false }: Skel
     height: typeof height === 'number' ? `${height}px` : height,
   }
 
-  return <span className={`skeleton ${circle ? 'skeleton--circle' : ''} ${className}`.trim()} style={style} aria-hidden="true" />
+  return <span className={`ottimo skeleton ${circle ? 'skeleton--circle' : ''} ${className}`.trim()} style={style} aria-hidden="true" />
 }

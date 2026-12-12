@@ -13,7 +13,7 @@ export function Checkbox({ label, description, id, className = '', ...props }: C
   const describedBy = descriptionId
 
   return (
-    <div className="field">
+    <div className="ottimo field">
       <label className="check-row" htmlFor={inputId}>
         <input
           id={inputId}

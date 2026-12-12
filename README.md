@@ -1,8 +1,10 @@
 # @ottimo/components
 
-Design system and shared React primitives for Ottimo. The package is deliberately
-presentation-only: it has no data fetching, routing, Supabase, Netlify or server
-dependencies.
+Ottimo's design system: standalone, aloe-themed React components with
+self-contained design tokens and scoped CSS. Import it into any project
+and it looks right out of the box — no app globals, no global resets
+leaking into your page. Presentation-only: no data fetching, routing,
+Supabase, Netlify or server dependencies. React 19 is a peer dependency.
 
 ## Install
 
@@ -10,101 +12,157 @@ dependencies.
 npm install @ottimo/components
 ```
 
-React 19 is a peer dependency.
+## Use (standalone)
 
-## Use
+Import the stylesheet once at your app entry point, then use the
+components anywhere. `<OttimoScope>` is recommended around a cluster of
+Ottimo UI; individual components also style themselves without it.
 
 ```tsx
-import { Button, Card, TextField } from '@ottimo/components'
+import { Button, Card, OttimoScope, TextField } from '@ottimo/components'
 import '@ottimo/components/styles'
 
 export function Example() {
   return (
-    <Card>
-      <TextField label="Work email" type="email" />
-      <Button variant="primary">Continue</Button>
-    </Card>
+    <OttimoScope>
+      <Card>
+        <TextField label="Work email" type="email" />
+        <Button>Continue</Button>
+      </Card>
+    </OttimoScope>
   )
 }
 ```
 
-Import the stylesheet once at the application entry point. Components do not ship
-per-component CSS imports; this keeps the cascade predictable.
+`@ottimo/components/styles` is the standalone bundle: tokens + scoped
+foundation + components, all inside cascade layers (`ottimo.tokens`,
+`ottimo.base`, `ottimo.components`). Layered styles lose to your app's
+unlayered styles, so you can always override Ottimo without specificity
+wars, and Ottimo never resets your `body`, headings or form elements.
+
+A runnable foreign-host example lives in
+[`examples/standalone`](examples/standalone); `npm run test:consumer`
+packs the tarball and proves a consumer render from it.
+
+## Full-page Ottimo apps
+
+Ottimo's own apps that want the global foundation (body background,
+heading defaults, bare `input`/`label`/`table` styling) import the
+full bundle instead:
+
+```tsx
+import '@ottimo/components/styles/full'
+```
+
+Individual layers remain available for apps that compose their own
+order: `/tokens`, `/scope`, `/base` (the opt-in globals), `/shared`,
+`/components`, `/forms`, `/feedback`, `/navigation`, `/data`.
+
+## Theming
+
+Canonical tokens are namespaced `--ottimo-*` (deep/pale aloe greens,
+gel translucency, lime/coral/amber splash, rosette gradients, leaf
+radius, green-tinted shadows). Override them on `:root` or any subtree:
+
+```css
+.my-panel {
+  --ottimo-accent: #1c5c40;
+  --ottimo-radius-xl: 28px;
+}
+```
+
+Or use the built-in deep (forest-night) theme:
+
+```tsx
+<OttimoScope theme="deep">…</OttimoScope>
+{/* or any element: data-ottimo-theme="deep" */}
+```
+
+The pre-0.2 token names (`--color-forest`, `--forest`, `--lime`, …)
+remain as aliases. Note components now consume `--ottimo-*` directly:
+if your app themed components by overriding the old names, move those
+overrides to the `--ottimo-*` equivalents.
 
 ## Components
 
-`Button`, `PageHeading`, `Card`, `Badge`, `Score`, `Progress`, `EmptyState`,
-`TextField`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Alert`,
-`Tabs`, `Modal`, `DataTable`, `Skeleton`, `Breadcrumbs`, `AppErrorBoundary`.
+`Button` (primary/secondary/ghost/accent, sm/md/lg), `PageHeading`,
+`Card` (surface/gel/deep), `Badge`, `Score`, `Progress`, `EmptyState`,
+`TextField`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`,
+`Alert`, `Tabs`, `Modal`, `DataTable`, `Skeleton`, `Breadcrumbs`,
+`Rosette` (the aloe-rosette brand mark), `OttimoScope`,
+`AppErrorBoundary`.
 
-Forms expose labels, hints and errors through `aria-describedby`; invalid fields
-set `aria-invalid`. The modal traps focus, restores the previous focus and closes
-on Escape. Tabs support arrow keys and roving tabindex.
+Forms expose labels, hints and errors through `aria-describedby`;
+invalid fields set `aria-invalid`. The modal traps focus, restores the
+previous focus and closes on Escape. Tabs support arrow keys and
+roving tabindex. All animation is transform/opacity only and respects
+`prefers-reduced-motion`.
+
+Hand-written legacy classes (`.btn`, `.card`, `.badge`, `.eyebrow`,
+`.issue`, `.audit-item`, …) keep working for existing Ottimo markup.
+
+## Breaking changes in 0.2.0
+
+- `@ottimo/components/styles` no longer includes global resets or
+  bare-element styles. Full-page apps should switch to
+  `@ottimo/components/styles/full` (or add `/base` after `/tokens`).
+- Components consume `--ottimo-*` tokens; old token names are aliases
+  for your own CSS but no longer re-theme components (see Theming).
+- Focus ring colour changed from lime to green-dark (lime halo kept)
+  for contrast on pale surfaces.
+- `Progress` fill is transform-based (`scaleX`) instead of width.
+- `Select` now carries its `select` class, so the chevron renders.
+- `EmptyState` default icon is the rosette mark instead of `○`.
+
+Everything else is additive: new exports (`Rosette`, `OttimoScope`),
+button `accent` variant and `size`, card `tone`, deep theme, and the
+`/scope`, `/styles/full` and `/styles.css` entry points.
 
 ## Scripts
 
 ```bash
 npm install
 npm run typecheck
-npm test
+npm test               # unit, axe/keyboard, stylesheet contract
 npm run build
-npm run storybook
+npm run test:consumer  # packed-tarball standalone proof (after build)
+npm run storybook      # http://127.0.0.1:6008
 npm run storybook:build
 ```
 
 ## Design rules
 
-- Tokens live in `src/styles/tokens.css`. Components consume tokens, not raw values.
+- Tokens live in `src/styles/tokens.css`. Components consume
+  `--ottimo-*` tokens, not raw values.
+- No global or bare-element selectors outside the opt-in `base.css`;
+  a stylesheet contract test enforces this.
+- Motion is transform/opacity only; `prefers-reduced-motion` disables it.
 - Composition is preferred over prop proliferation.
 - Every interactive element has a visible focus state and an accessible name.
 - New primitives need a Story and an accessibility test.
-- Page-specific presentation stays in the application; this package owns shared
-  controls, feedback and data display.
+- Page-specific presentation stays in the application; this package owns
+  shared controls, feedback and data display.
 
 ## Local development
 
-Source is under `src/components`; styles are under `src/styles`. The build
-emits `dist/index.js` and `dist/index.d.ts`; the app consumes that built output
-through its file dependency.
-
-```bash
-npm install
-npm run typecheck
-npm test
-npm run build
-npm run storybook        # http://127.0.0.1:6008
-npm run storybook:build  # static Storybook, useful for CI/artifact checks
-```
-
-Current coverage is 18 tests across primitives, forms, feedback, data display,
-the error boundary and axe accessibility checks. Storybook stories cover the
-main patterns; new primitives need a story and an accessibility test.
-
-Styles are published as separate entry points so the app can import the layers
-it needs in order: `@ottimo/components/styles`, `/tokens`, `/base`, `/shared`,
-`/components`, `/forms`, `/feedback`, `/navigation` and `/data`. Import the
-stylesheet once at the app entry point; components do not ship per-component
-CSS imports. Keep the app's layer order stable so the cascade does not regress.
-
-## Consuming and changing it
-
-The package is presentation-only: no data fetching, routing, Supabase, Netlify
-or server dependencies. React 19 is a peer dependency. If a change needs data,
-behaviour or routing, it belongs in the app or API, not here. Rebuild `dist`
-after editing; the app and Netlify prep consume the built package.
+Source is under `src/components`; styles are under `src/styles`. The
+build emits `dist/index.js` and `dist/index.d.ts`; consuming apps use
+that built output through their file dependency, so rebuild `dist`
+after editing.
 
 ## Troubleshooting
 
-- **App sees old styles/components** — rebuild `dist`; Vite may need a dev
-  server restart when a linked package changes.
-- **A new primitive is missing from Storybook** — add both the component and a
-  story, then run `npm test` and `npm run storybook:build`.
-- **Focus/keyboard/aria regression** — add an accessible-test assertion and run
-  the suite; do not weaken the existing axe/focus checks.
-- **CSS cascade change** — update the app's import order deliberately and run
-  the CSS architecture check there.
+- **App sees old styles/components** — rebuild `dist`; Vite may need a
+  dev server restart when a linked package changes.
+- **Page lost its body/heading styling after upgrading** — you were
+  relying on the old global foundation; import
+  `@ottimo/components/styles/full` instead of `/styles`.
+- **Token override stopped theming components** — rename `--forest`
+  style overrides to `--ottimo-forest` (see Theming).
+- **A new primitive is missing from Storybook** — add both the component
+  and a story, then run `npm test` and `npm run storybook:build`.
 
 ## Contributing and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and pull-request rules. This
-package is MIT licensed; see [LICENSE](LICENSE).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and pull-request rules.
+This package is MIT licensed; see [LICENSE](LICENSE).

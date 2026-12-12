@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ottimo components — standalone consumer</title>
+    <!-- Deliberately hostile host styles: a foreign app with its own
+         serif body font and margins. Ottimo must look right inside it
+         without resetting it. -->
+    <style>
+      body { margin: 8px; background: #ececec; color: #222; font-family: Georgia, serif; }
+      p { margin: 1em 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
