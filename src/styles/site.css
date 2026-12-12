@@ -1,0 +1,1116 @@
+/* Site UI layer: the public/marketing surface of Ottimo.
+ *
+ * Architecture rule (12 Dec 2026): this package owns UI — primitives,
+ * composites, interaction and accessibility. A consuming site (aloe)
+ * owns theme token values, page composition, content and routing, and
+ * composes these pieces; it does not re-implement them locally.
+ *
+ * Every selector is `ottimo-` prefixed and layered, so the layer is
+ * safe to import into a foreign project alongside the app primitives
+ * in shared-components.css (whose `.btn` / `.badge` / `.eyebrow` are
+ * the denser in-app treatments; the site treatments below are the
+ * larger, editorial ones). Values come from `--ottimo-*` tokens: a
+ * site re-themes by overriding tokens, never by copying these rules.
+ *
+ * Motion is transform/opacity only and honours prefers-reduced-motion.
+ */
+
+@layer ottimo.components {
+  /* Root marker for a site surface: establishes the site type scale
+     without touching the host page's body. */
+  .ottimo-site {
+    font-family: var(--ottimo-font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ottimo-text);
+  }
+
+  /* Bare links inherit; component link classes below override by
+     order/specificity within the layer. (An unlayered host rule
+     would beat every layered colour here.) */
+  .ottimo-site :where(a) {
+    color: inherit;
+  }
+
+  .ottimo-site :where(img, svg) {
+    display: block;
+    max-width: 100%;
+  }
+
+  .ottimo-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 12px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--ottimo-forest);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .ottimo-skip-link:focus {
+    left: 12px;
+  }
+
+  /* ---------- Header ---------- */
+
+  .ottimo-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--ottimo-header-bg);
+    border-bottom: 1px solid var(--ottimo-line);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  }
+
+  .ottimo-site-header-inner {
+    width: min(var(--ottimo-container-site), calc(100% - 48px));
+    margin: 0 auto;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .ottimo-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-family: var(--ottimo-font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: var(--ottimo-forest);
+  }
+
+  .ottimo-wordmark-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px -8px rgb(7 35 26 / 0.6);
+  }
+
+  .ottimo-site-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .ottimo-nav-link {
+    color: var(--ottimo-text-soft);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 999px;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .ottimo-nav-link:hover {
+    color: var(--ottimo-forest);
+    background: var(--ottimo-gel);
+  }
+
+  .ottimo-nav-link.is-active,
+  .ottimo-nav-link[aria-current='page'] {
+    color: var(--ottimo-forest);
+    background: var(--ottimo-mint);
+    box-shadow: inset 0 0 0 1px var(--ottimo-line);
+  }
+
+  .ottimo-header-cta {
+    flex: 0 0 auto;
+  }
+
+  /* ---------- Site buttons (editorial size; app .btn stays denser) ---------- */
+
+  .ottimo-site-btn {
+    position: relative;
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow: hidden;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: var(--ottimo-font-sans);
+    font-size: 0.98rem;
+    font-weight: 750;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .ottimo-site-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .ottimo-site-btn:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .ottimo-site-btn:disabled,
+  .ottimo-site-btn[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .ottimo-site-btn-primary {
+    background: linear-gradient(135deg, var(--ottimo-green-dark), var(--ottimo-forest) 70%);
+    color: #fff;
+    border-color: var(--ottimo-forest);
+    box-shadow: 0 14px 28px -14px rgb(7 35 26 / 0.65);
+  }
+
+  .ottimo-site-btn-secondary {
+    background: var(--ottimo-gradient-lime);
+    color: var(--ottimo-forest);
+    border-color: rgb(14 59 42 / 0.2);
+    box-shadow: 0 12px 24px -16px rgb(28 92 64 / 0.7);
+  }
+
+  /* Secondary button on a deep/dark surface. */
+  .ottimo-site-btn-on-dark {
+    background: rgb(255 255 255 / 0.1);
+    color: var(--ottimo-cream);
+    border-color: rgb(246 248 236 / 0.4);
+    box-shadow: none;
+  }
+
+  .ottimo-site-btn-small {
+    min-height: 40px;
+    padding: 9px 18px;
+    font-size: 0.9rem;
+  }
+
+  .ottimo-button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  /* ---------- Badge, site appearance ---------- */
+
+  .badge.ottimo-badge-site {
+    padding: 4px 11px;
+    border: 1px solid var(--ottimo-line);
+    background: var(--ottimo-mint);
+    color: var(--ottimo-forest);
+    font-weight: 750;
+    white-space: nowrap;
+  }
+
+  .badge.ottimo-badge-site.badge-high {
+    background: var(--ottimo-danger-soft);
+    border-color: rgb(232 80 47 / 0.35);
+    color: var(--ottimo-danger);
+  }
+
+  .badge.ottimo-badge-site.badge-medium {
+    background: var(--ottimo-warning-soft);
+    border-color: rgb(242 179 61 / 0.45);
+    color: var(--ottimo-warning);
+  }
+
+  .badge.ottimo-badge-site.ottimo-badge-on-dark {
+    background: rgb(215 243 107 / 0.16);
+    border-color: rgb(215 243 107 / 0.35);
+    color: var(--ottimo-lime);
+  }
+
+  .badge.ottimo-badge-site.ottimo-badge-on-dark.badge-high {
+    background: rgb(255 122 89 / 0.18);
+    border-color: rgb(255 122 89 / 0.45);
+    color: #ffb59f;
+  }
+
+  .badge.ottimo-badge-site.ottimo-badge-on-dark.badge-medium {
+    background: rgb(242 179 61 / 0.18);
+    border-color: rgb(242 179 61 / 0.45);
+    color: #ffd88a;
+  }
+
+  /* ---------- Editorial type ---------- */
+
+  /* Leaf-chip eyebrow at editorial size. */
+  .ottimo-eyebrow {
+    display: inline-block;
+    margin: 0;
+    padding: 5px 12px;
+    border-radius: var(--ottimo-radius-leaf);
+    background: var(--ottimo-gel);
+    color: var(--ottimo-green-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .ottimo-eyebrow-on-dark {
+    color: var(--ottimo-lime);
+  }
+
+  .ottimo-lede {
+    max-width: 780px;
+    color: var(--ottimo-text-soft);
+    font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+    line-height: 1.55;
+  }
+
+  .ottimo-page-shell {
+    width: min(var(--ottimo-container-site), calc(100% - 48px));
+    margin: 0 auto;
+    flex: 1;
+  }
+
+  .ottimo-page-intro {
+    padding: 88px 0 56px;
+    max-width: 920px;
+  }
+
+  .ottimo-page-intro h1 {
+    margin: 16px 0 22px;
+    font-family: var(--ottimo-font-display);
+    font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--ottimo-forest);
+    text-wrap: balance;
+  }
+
+  .ottimo-section-heading {
+    max-width: 820px;
+    margin-bottom: 40px;
+  }
+
+  .ottimo-section-heading h2 {
+    margin: 14px 0 16px;
+    font-family: var(--ottimo-font-display);
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ottimo-forest);
+    text-wrap: balance;
+  }
+
+  .ottimo-section-heading-dark h2 {
+    color: #fff;
+  }
+
+  .ottimo-section-copy {
+    color: var(--ottimo-text-soft);
+    font-size: 1.05rem;
+    max-width: 720px;
+  }
+
+  .ottimo-section-heading-dark .ottimo-section-copy {
+    color: var(--ottimo-on-dark-muted);
+  }
+
+  .ottimo-section-heading-split {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 32px;
+    align-items: end;
+  }
+
+  .ottimo-note {
+    margin-top: 22px;
+    color: var(--ottimo-text-muted);
+    font-size: 0.95rem;
+    max-width: 560px;
+  }
+
+  .ottimo-note-copy {
+    margin: 26px 0 0;
+    max-width: 860px;
+    color: var(--ottimo-text-soft);
+  }
+
+  .ottimo-updated {
+    color: var(--ottimo-text-muted);
+    font-size: 0.92rem;
+    margin: 0 0 8px;
+  }
+
+  /* ---------- Panels ---------- */
+
+  .ottimo-panel {
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid var(--ottimo-line);
+    border-radius: var(--ottimo-radius-panel);
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.72));
+    box-shadow: 0 18px 40px -28px rgb(7 35 26 / 0.45);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .ottimo-panel:hover {
+    transform: translateY(-3px);
+  }
+
+  .ottimo-panel-dark {
+    background: rgb(255 255 255 / 0.07);
+    border-color: rgb(246 248 236 / 0.18);
+    color: var(--ottimo-cream);
+    box-shadow: none;
+  }
+
+  .ottimo-panel h3 {
+    margin: 14px 0 10px;
+    font-size: 1.22rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--ottimo-forest);
+  }
+
+  .ottimo-panel-dark h3 {
+    color: #fff;
+  }
+
+  .ottimo-panel p {
+    margin: 0;
+    color: var(--ottimo-text-soft);
+  }
+
+  .ottimo-panel-dark p {
+    color: var(--ottimo-on-dark-muted);
+  }
+
+  .ottimo-panel-number {
+    font-family: var(--ottimo-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ottimo-coral);
+  }
+
+  .ottimo-panel-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .ottimo-panel-accent-leaf { border-top: 4px solid var(--ottimo-leaf); }
+  .ottimo-panel-accent-lime { border-top: 4px solid var(--ottimo-lime); }
+  .ottimo-panel-accent-amber { border-top: 4px solid var(--ottimo-amber); }
+  .ottimo-panel-accent-green { border-top: 4px solid var(--ottimo-green); }
+  .ottimo-panel-accent-blossom { border-top: 4px solid var(--ottimo-blossom); }
+
+  /* ---------- Lists ---------- */
+
+  .ottimo-check-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+
+  .ottimo-check-list li {
+    position: relative;
+    padding-left: 30px;
+    color: var(--ottimo-text-soft);
+  }
+
+  .ottimo-check-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.32em;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--ottimo-radius-leaf);
+    background: linear-gradient(140deg, var(--ottimo-leaf), var(--ottimo-green-dark));
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.55);
+  }
+
+  .ottimo-deliverable-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    max-width: 860px;
+  }
+
+  .ottimo-deliverable-list-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  .ottimo-deliverable-list li {
+    position: relative;
+    padding: 18px 22px 18px 52px;
+    border: 1px solid var(--ottimo-line);
+    border-radius: var(--ottimo-radius-panel-sm);
+    background: rgb(255 255 255 / 0.8);
+    color: var(--ottimo-text-soft);
+  }
+
+  .ottimo-deliverable-list-dark li {
+    background: rgb(255 255 255 / 0.07);
+    border-color: rgb(246 248 236 / 0.18);
+    color: #eef5e6;
+  }
+
+  .ottimo-deliverable-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 20px;
+    top: 16px;
+    color: var(--ottimo-green-dark);
+    font-weight: 900;
+  }
+
+  .ottimo-deliverable-list-dark li::before {
+    color: var(--ottimo-lime);
+  }
+
+  .ottimo-process-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .ottimo-process-list li {
+    padding: 26px;
+    border: 1px solid var(--ottimo-line);
+    border-radius: var(--ottimo-radius-panel);
+    background: rgb(255 255 255 / 0.78);
+  }
+
+  .ottimo-process-index {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ottimo-radius-leaf);
+    background: linear-gradient(140deg, var(--ottimo-lime), var(--ottimo-leaf));
+    color: var(--ottimo-forest);
+    font-family: var(--ottimo-font-display);
+    font-weight: 800;
+  }
+
+  .ottimo-process-list h3 {
+    margin: 16px 0 8px;
+    color: var(--ottimo-forest);
+    font-size: 1.2rem;
+  }
+
+  .ottimo-process-list p {
+    margin: 0;
+    color: var(--ottimo-text-soft);
+  }
+
+  .ottimo-faq-list {
+    display: grid;
+    gap: 12px;
+    max-width: 860px;
+  }
+
+  .ottimo-faq-list details {
+    border: 1px solid var(--ottimo-line);
+    border-radius: var(--ottimo-radius-panel-sm);
+    background: rgb(255 255 255 / 0.82);
+    padding: 4px 24px;
+  }
+
+  .ottimo-faq-list summary {
+    cursor: pointer;
+    padding: 16px 0;
+    font-weight: 750;
+    color: var(--ottimo-forest);
+    list-style-position: outside;
+  }
+
+  .ottimo-faq-list details p {
+    margin: 0 0 20px;
+    color: var(--ottimo-text-soft);
+  }
+
+  .ottimo-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 36px;
+    padding: 26px 0;
+    border-top: 1px solid var(--ottimo-line);
+    border-bottom: 1px solid var(--ottimo-line);
+    color: var(--ottimo-forest);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .ottimo-trust-strip span::before {
+    content: "◆";
+    margin-right: 12px;
+    color: var(--ottimo-coral);
+    font-size: 0.65em;
+    vertical-align: 0.25em;
+  }
+
+  .ottimo-hero-copy h1 {
+    margin: 18px 0 24px;
+    font-family: var(--ottimo-font-display);
+    font-size: clamp(2.9rem, 6.2vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ottimo-forest);
+    text-wrap: balance;
+  }
+
+  /* ---------- Hero card, CTA band, callouts ---------- */
+
+  .ottimo-hero-card {
+    position: relative;
+    padding: 32px;
+    border: 1px solid rgb(255 255 255 / 0.65);
+    border-radius: 28px;
+    background:
+      linear-gradient(150deg, rgb(255 255 255 / 0.82), rgb(227 242 220 / 0.62)),
+      var(--ottimo-gel);
+    box-shadow: var(--ottimo-shadow-panel);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
+  }
+
+  .ottimo-hero-card::before {
+    content: "";
+    position: absolute;
+    inset: -70px -70px auto auto;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from -90deg, var(--ottimo-gel-strong) 0deg 14deg, rgb(127 191 106 / 0.16) 14deg 28deg);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .ottimo-hero-card > * {
+    position: relative;
+  }
+
+  .ottimo-hero-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--ottimo-text-muted);
+    font-size: 0.85rem;
+    font-weight: 650;
+  }
+
+  .ottimo-hero-card h2 {
+    margin: 20px 0 16px;
+    font-family: var(--ottimo-font-display);
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+    color: var(--ottimo-forest);
+  }
+
+  .ottimo-hero-card-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ottimo-line);
+    color: var(--ottimo-green-dark);
+    font-size: 0.85rem;
+    font-weight: 750;
+  }
+
+  .ottimo-cta-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 56px 48px;
+    margin: 24px 0 88px;
+    border-radius: 32px;
+    color: var(--ottimo-cream);
+    background:
+      radial-gradient(520px 300px at 100% 0%, rgb(215 243 107 / 0.35), rgb(215 243 107 / 0) 55%),
+      linear-gradient(140deg, var(--ottimo-green-dark), var(--ottimo-deep) 75%);
+    box-shadow: var(--ottimo-shadow-panel);
+  }
+
+  .ottimo-cta-band h2 {
+    margin: 12px 0 0;
+    font-family: var(--ottimo-font-display);
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #fff;
+    max-width: 560px;
+    text-wrap: balance;
+  }
+
+  .ottimo-cta-band .ottimo-button-row {
+    margin-top: 0;
+  }
+
+  .ottimo-cta-band .ottimo-site-btn-primary {
+    background: var(--ottimo-gradient-lime);
+    color: var(--ottimo-forest);
+    border-color: transparent;
+  }
+
+  .ottimo-cta-band .ottimo-site-btn-secondary {
+    background: rgb(255 255 255 / 0.1);
+    color: var(--ottimo-cream);
+    border-color: rgb(246 248 236 / 0.4);
+    box-shadow: none;
+  }
+
+  .ottimo-callout-boundary {
+    margin: 26px 0 0;
+    padding: 20px 24px;
+    border-left: 4px solid var(--ottimo-amber);
+    border-radius: 0 var(--ottimo-radius-panel-sm) var(--ottimo-radius-panel-sm) 0;
+    background: rgb(255 255 255 / 0.07);
+    color: #eef5e6;
+  }
+
+  .ottimo-callout-planned {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 18px;
+    margin-top: 26px;
+    padding: 18px 22px;
+    border: 1px dashed var(--ottimo-line-strong);
+    border-radius: var(--ottimo-radius-panel-sm);
+    background: rgb(255 255 255 / 0.45);
+  }
+
+  .ottimo-callout-planned-label {
+    color: var(--ottimo-green-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ottimo-callout-planned p {
+    margin: 0;
+    color: var(--ottimo-text-soft);
+  }
+
+  /* ---------- Pricing ---------- */
+
+  .ottimo-price-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ottimo-price-card-featured {
+    border: 2px solid var(--ottimo-green);
+    background: linear-gradient(165deg, #fff, var(--ottimo-mint));
+  }
+
+  .ottimo-price-head h2 {
+    margin: 8px 0 6px;
+    font-family: var(--ottimo-font-display);
+    font-size: 2rem;
+    color: var(--ottimo-forest);
+  }
+
+  .ottimo-price-tagline {
+    color: var(--ottimo-text-muted);
+  }
+
+  .ottimo-price {
+    margin: 0;
+    font-family: var(--ottimo-font-display);
+    font-size: 2.7rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ottimo-forest);
+  }
+
+  .ottimo-price-period {
+    font-family: var(--ottimo-font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ottimo-text-muted);
+    letter-spacing: 0;
+  }
+
+  .ottimo-price-card .ottimo-check-list {
+    flex: 1;
+  }
+
+  .ottimo-price-card .ottimo-site-btn {
+    width: 100%;
+  }
+
+  /* ---------- Methodology/action panel parts ---------- */
+
+  .ottimo-action-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ottimo-meta-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .ottimo-meta-list dt {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ottimo-lime);
+  }
+
+  .ottimo-meta-list dd {
+    margin: 4px 0 0;
+    font-weight: 700;
+    color: #fff;
+    text-transform: capitalize;
+  }
+
+  .ottimo-panel-section-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ottimo-lime);
+  }
+
+  .ottimo-panel-section ol {
+    margin: 10px 0 18px;
+    padding-left: 20px;
+    color: var(--ottimo-on-dark-muted);
+    display: grid;
+    gap: 6px;
+  }
+
+  .ottimo-panel-section p {
+    margin-top: 8px;
+  }
+
+  /* ---------- Prose & code ---------- */
+
+  .ottimo-prose {
+    max-width: 860px;
+    padding-top: 8px;
+  }
+
+  .ottimo-prose h2 {
+    margin: 52px 0 16px;
+    font-family: var(--ottimo-font-display);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    letter-spacing: -0.025em;
+    color: var(--ottimo-forest);
+  }
+
+  .ottimo-prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .ottimo-prose p,
+  .ottimo-prose li {
+    color: var(--ottimo-text-soft);
+  }
+
+  .ottimo-prose ul,
+  .ottimo-prose ol {
+    display: grid;
+    gap: 10px;
+    padding-left: 24px;
+  }
+
+  .ottimo-prose code {
+    font-family: var(--ottimo-font-mono);
+    font-size: 0.9em;
+    background: var(--ottimo-mint);
+    border: 1px solid var(--ottimo-line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    color: var(--ottimo-forest);
+    overflow-wrap: anywhere;
+  }
+
+  .ottimo-prose-compact {
+    max-width: none;
+    padding-top: 0;
+  }
+
+  .ottimo-prose-compact p {
+    margin: 0 0 16px;
+    color: var(--ottimo-text-soft);
+    max-width: 720px;
+  }
+
+  .ottimo-prose-compact a {
+    color: var(--ottimo-green-dark);
+    font-weight: 650;
+    text-underline-offset: 3px;
+  }
+
+  .ottimo-prose-compact code {
+    border: 0;
+    color: inherit;
+  }
+
+  .ottimo-code-block {
+    /* Generic monospace on the <pre> itself: its strut metrics set
+       the line box height around the styled <code> lines. */
+    font-family: monospace;
+    margin: 20px 0;
+    padding: 22px 24px;
+    border-radius: var(--ottimo-radius-panel-sm);
+    background: linear-gradient(160deg, var(--ottimo-forest), var(--ottimo-deep));
+    color: #e7f6d8;
+    overflow-x: auto;
+    box-shadow: var(--ottimo-shadow-panel);
+  }
+
+  .ottimo-code-block code {
+    font-family: var(--ottimo-font-mono);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    white-space: pre;
+  }
+
+  /* ---------- Site form (editorial field treatment) ---------- */
+
+  .ottimo-site-form {
+    display: grid;
+    gap: 18px;
+    max-width: 640px;
+  }
+
+  .ottimo-site-form .field {
+    gap: 8px;
+  }
+
+  .ottimo-site-form .field-label {
+    font-size: inherit;
+    font-weight: 750;
+    color: var(--ottimo-forest);
+  }
+
+  .ottimo-site-form .input,
+  .ottimo-site-form .textarea {
+    line-height: inherit;
+    padding: 13px 16px;
+    border-radius: var(--ottimo-radius-panel-sm);
+    background: #fff;
+    color: var(--ottimo-text);
+  }
+
+  .ottimo-site-form .input:focus,
+  .ottimo-site-form .textarea:focus {
+    outline: 3px solid var(--ottimo-gel-strong);
+    border-color: var(--ottimo-green-dark);
+  }
+
+  /* Native placeholder grey, matching unstyled form fields. */
+  .ottimo-site-form .input::placeholder,
+  .ottimo-site-form .textarea::placeholder {
+    color: rgb(117 117 117);
+  }
+
+  /* Action/error rows stretch their contents (full-width submit). */
+  .ottimo-site-form > p {
+    display: grid;
+    gap: 8px;
+  }
+
+  .ottimo-site-form .error {
+    color: var(--ottimo-danger);
+    font-weight: 650;
+  }
+
+  .ottimo-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* ---------- Footer ---------- */
+
+  .ottimo-site-footer {
+    margin-top: auto;
+    color: var(--ottimo-cream);
+    background:
+      radial-gradient(640px 340px at 0% 0%, rgb(127 191 106 / 0.3), rgb(127 191 106 / 0) 55%),
+      linear-gradient(160deg, var(--ottimo-forest), var(--ottimo-deep));
+  }
+
+  .ottimo-site-footer-inner {
+    width: min(var(--ottimo-container-site), calc(100% - 48px));
+    margin: 0 auto;
+    padding: 64px 0 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .ottimo-footer-wordmark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    font-family: var(--ottimo-font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .ottimo-footer-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+  }
+
+  .ottimo-footer-copy {
+    margin: 0;
+    max-width: 460px;
+    color: #cfe3cf;
+  }
+
+  .ottimo-footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 32px;
+    align-content: start;
+  }
+
+  .ottimo-footer-links a {
+    color: #e7f2e2;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.18s ease;
+  }
+
+  .ottimo-footer-links a:hover {
+    color: var(--ottimo-lime);
+  }
+
+  .ottimo-footer-bottom {
+    width: min(var(--ottimo-container-site), calc(100% - 48px));
+    margin: 0 auto;
+    padding: 22px 0 30px;
+    border-top: 1px solid rgb(246 248 236 / 0.16);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 36px;
+    color: #a9c4ab;
+    font-size: 0.9rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ottimo-site-btn:hover,
+    .ottimo-panel:hover {
+      transform: none;
+    }
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 1020px) {
+    .ottimo-process-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 820px) {
+    .ottimo-site-header-inner {
+      flex-wrap: wrap;
+      padding: 14px 0;
+      gap: 12px 18px;
+    }
+
+    .ottimo-site-nav {
+      order: 3;
+      width: 100%;
+      margin-left: 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .ottimo-nav-link {
+      white-space: nowrap;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    .ottimo-header-cta {
+      margin-left: auto;
+    }
+
+    .ottimo-section-heading-split,
+    .ottimo-site-footer-inner {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    /* Matches the pre-refactor cascade exactly (section padding won
+       over the band padding at this width); change deliberately. */
+    .ottimo-cta-band {
+      padding: 52px 0;
+    }
+
+    .ottimo-deliverable-list-two {
+      grid-template-columns: 1fr;
+    }
+
+    .ottimo-page-intro {
+      padding: 56px 0 40px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .ottimo-process-list {
+      grid-template-columns: 1fr;
+    }
+
+    .ottimo-button-row .ottimo-site-btn {
+      width: 100%;
+    }
+
+    .ottimo-cta-band .ottimo-button-row {
+      width: 100%;
+    }
+
+    .ottimo-meta-list {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -56,7 +56,31 @@ import '@ottimo/components/styles/full'
 
 Individual layers remain available for apps that compose their own
 order: `/tokens`, `/scope`, `/base` (the opt-in globals), `/shared`,
-`/components`, `/forms`, `/feedback`, `/navigation`, `/data`.
+`/components`, `/forms`, `/feedback`, `/navigation`, `/data`, `/site`.
+
+## Site UI layer (0.3.0)
+
+This package owns UI — primitives, composites, interaction and
+accessibility — for both the app and the public site. A consuming
+site owns theme token values, page composition, content and routing,
+and composes these pieces instead of re-implementing them locally.
+
+Site composites: `SiteFrame`, `SiteHeader`, `SiteFooter`, `SkipLink`,
+`OttimoMark`, `ButtonLink`, `SiteButton`, `ButtonRow`, `Eyebrow`,
+`Lede`, `PageShell`, `PageIntro`, `SectionHeading`, `Panel`
+(+ `PanelNumber`, `PanelMeta`, `PanelSection`, `MetaList`,
+`ActionHead`), `CheckList`, `DeliverableList`, `ProcessSteps`,
+`FaqList`, `TrustStrip`, `HeroCard`, `CtaBand`, `Callout`,
+`PriceCard`, `CodeBlock`, `Prose`, `SiteNote`, `SiteNoteCopy`,
+`UpdatedNote`, and `Badge appearance="site"`. Their styles live in
+`src/styles/site.css` (`@ottimo/components/site`, included in both
+bundles), are `ottimo-` prefixed and layered, and consume
+`--ottimo-*` tokens only — including the new `--ottimo-font-display`,
+`--ottimo-container-site`, `--ottimo-radius-panel(-sm)`,
+`--ottimo-shadow-panel` and `--ottimo-header-bg`. No site copy,
+routes or data live here: everything arrives via props, and a
+router-owning consumer can render its own link elements through
+`renderNavLink` / `renderLink` / `renderBrandLink`.
 
 ## Theming
 
@@ -140,8 +164,10 @@ npm run storybook:build
 - Composition is preferred over prop proliferation.
 - Every interactive element has a visible focus state and an accessible name.
 - New primitives need a Story and an accessibility test.
-- Page-specific presentation stays in the application; this package owns
-  shared controls, feedback and data display.
+- This package owns UI (app and site primitives/composites,
+  interaction, accessibility); applications own theme token values,
+  page composition, content, data and routing. No copy or routes
+  are baked into components — they arrive via props.
 
 ## Local development
 
