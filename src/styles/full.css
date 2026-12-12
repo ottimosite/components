@@ -1,0 +1,15 @@
+/* Full-page bundle for Ottimo's own apps: the standalone bundle plus
+ * the opt-in global foundation (body, headings, bare form elements).
+ * Do not use this when embedding Ottimo components in another product;
+ * use `@ottimo/components/styles` there. */
+@layer ottimo.tokens, ottimo.base, ottimo.components, ottimo.utilities;
+
+@import './tokens.css';
+@import './base.css';
+@import './scope.css';
+@import './shared-components.css';
+@import './components.css';
+@import './forms.css';
+@import './feedback.css';
+@import './navigation.css';
+@import './data.css';

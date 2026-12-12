@@ -9,7 +9,7 @@ export interface PageHeadingProps {
 
 export function PageHeading({ eyebrow, title, description, action }: PageHeadingProps) {
   return (
-    <div className="page-heading">
+    <div className="ottimo page-heading">
       <div>
         <span className="eyebrow">{eyebrow}</span>
         <h1>{title}</h1>

@@ -15,7 +15,7 @@ export function Switch({ label, description, checked, onChange, id, disabled }: 
   const descriptionId = description ? `${generatedId}-description` : undefined
 
   return (
-    <div className="field">
+    <div className="ottimo field">
       <label className="switch" htmlFor={inputId}>
         <input
           id={inputId}

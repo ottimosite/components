@@ -11,7 +11,7 @@ export function Score({ value, label, children }: ScoreProps) {
   const labelText = label ? `${label}: ${bounded} out of 100` : `Score: ${bounded} out of 100`
 
   return (
-    <div className="score" role="img" aria-label={labelText}>
+    <div className="ottimo score" role="img" aria-label={labelText}>
       <div
         className="score-ring"
         aria-hidden="true"

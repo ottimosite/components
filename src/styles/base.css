@@ -1,122 +1,191 @@
-/* Ottimo foundation and browser defaults.
-   Keep this layer small and stable. Design values belong in tokens.css;
-   shared components and feature presentation belong in their own layers. */
+/* OPT-IN global foundation for full-page Ottimo apps.
+ *
+ * This file deliberately styles `body`, headings and bare form/table
+ * elements. It is NOT part of the standalone `@ottimo/components/styles`
+ * bundle, so embedding Ottimo in another project never resets the host.
+ * Ottimo's own apps import it via `@ottimo/components/styles/full`
+ * (or `@ottimo/components/base` on its own, after `/tokens`).
+ */
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  min-height: 100%;
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  line-height: 1.5;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-}
-
-img,
-svg,
-video,
-canvas {
-  display: block;
-  max-width: 100%;
-}
-
-img,
-video {
-  height: auto;
-}
-
-svg {
-  font-family: var(--font-sans);
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: not-allowed;
-}
-
-h1,
-h2,
-h3,
-h4,
-p {
-  overflow-wrap: break-word;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  line-height: 1.1;
-}
-
-p {
-  margin-top: 0;
-}
-
-::selection {
-  background: var(--lime);
-  color: var(--forest);
-}
-
-#root {
-  min-height: 100vh;
-}
-
-#main {
-  min-height: 60vh;
-}
-
-:where(a, button, input, select, textarea, summary):focus-visible {
-  outline: var(--focus-width) solid var(--focus-color);
-  outline-offset: 3px;
-}
-
-main:focus {
-  outline: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@layer ottimo.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
 
-  .btn,
-  .site-header .brand,
-  .progress span {
-    transition: none;
+  html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--ottimo-page);
+    color: var(--ottimo-text);
+    font-family: var(--ottimo-font-sans);
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+
+  svg {
+    font-family: var(--ottimo-font-sans);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.1;
+  }
+
+  p {
+    margin-top: 0;
+  }
+
+  ::selection {
+    background: var(--ottimo-lime);
+    color: var(--ottimo-forest);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  #main {
+    min-height: 60vh;
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: var(--ottimo-focus-width) solid var(--ottimo-focus-color);
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* Bare-element defaults that used to leak from shared-components.css.
+     They belong to full-page apps only; components style themselves
+     through classes. */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--ottimo-line);
+  }
+
+  th {
+    color: var(--ottimo-text-muted);
+    font-size: var(--ottimo-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  td {
+    color: var(--ottimo-text-soft);
+    font-size: var(--ottimo-text-md);
+  }
+
+  td strong {
+    color: var(--ottimo-heading);
+  }
+
+  td a {
+    color: var(--ottimo-accent);
+    font-weight: 850;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--ottimo-line-strong);
+    border-radius: var(--ottimo-radius-md);
+    background: var(--ottimo-surface);
+    color: var(--ottimo-text);
+    padding: 12px 13px;
+  }
+
+  label {
+    display: grid;
+    gap: 7px;
+    color: var(--ottimo-heading);
+    font-size: var(--ottimo-text-sm);
+    font-weight: 850;
+  }
+
+  label + label {
+    margin-top: 14px;
+  }
+
+  input::placeholder {
+    color: var(--ottimo-text-muted);
+  }
+
+  input:disabled {
+    background: var(--ottimo-surface-muted);
+    color: var(--ottimo-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }

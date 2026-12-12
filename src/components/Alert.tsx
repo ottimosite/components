@@ -19,7 +19,7 @@ const icons: Record<AlertTone, string> = {
 
 export function Alert({ title, children, action, tone = 'neutral' }: AlertProps) {
   return (
-    <div className={`alert alert-${tone}`} role={tone === 'danger' || tone === 'warning' ? 'alert' : 'status'}>
+    <div className={`ottimo alert alert-${tone}`} role={tone === 'danger' || tone === 'warning' ? 'alert' : 'status'}>
       <span className="alert__icon" aria-hidden="true">{icons[tone]}</span>
       <div className="alert__body">
         <span className="alert__title">{title}</span>

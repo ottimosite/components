@@ -15,11 +15,11 @@ export function Select({ label, hint, error, id, className = '', children, ...pr
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined
 
   return (
-    <div className="field">
+    <div className="ottimo field">
       <label className="field-label" htmlFor={selectId}>{label}</label>
       <select
         id={selectId}
-        className={`input ${className}`.trim()}
+        className={`input select ${className}`.trim()}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         {...props}

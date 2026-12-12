@@ -23,14 +23,14 @@ export function RadioGroup({ legend, options, value, onChange, name, id }: Radio
   const groupName = name ?? `${prefix}-group`
 
   return (
-    <fieldset className="fieldset">
+    <fieldset className="ottimo fieldset">
       <legend className="fieldset-legend">{legend}</legend>
       {options.map((option, index) => {
         const optionId = `${generatedId}-option-${index}`
         const descriptionId = option.description ? `${optionId}-description` : undefined
 
         return (
-          <div className="field" key={option.value}>
+          <div className="ottimo field" key={option.value}>
             <label className="radio-row" htmlFor={optionId}>
               <input
                 id={optionId}

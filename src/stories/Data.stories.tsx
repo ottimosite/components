@@ -49,3 +49,21 @@ export const PageExample: Story = {
     </Card>
   ),
 }
+export const CardTones: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+      <Card>
+        <h2>Surface</h2>
+        <p>Default raised card with gel sheen.</p>
+      </Card>
+      <Card tone="gel">
+        <h2>Gel</h2>
+        <p>Translucent aloe-gel tint.</p>
+      </Card>
+      <Card tone="deep">
+        <h2>Deep</h2>
+        <p>Forest-night panel.</p>
+      </Card>
+    </div>
+  ),
+}

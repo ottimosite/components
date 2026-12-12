@@ -23,7 +23,7 @@ export function DataTable<T>({
   emptyState = 'No rows to display.',
 }: DataTableProps<T>) {
   return (
-    <div className="table-wrap">
+    <div className="ottimo table-wrap">
       <table className="data-table">
         <caption>{caption}</caption>
         <thead>
