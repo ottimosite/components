@@ -103,3 +103,8 @@ after editing; the app and Netlify prep consume the built package.
   the suite; do not weaken the existing axe/focus checks.
 - **CSS cascade change** — update the app's import order deliberately and run
   the CSS architecture check there.
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and pull-request rules. This
+package is MIT licensed; see [LICENSE](LICENSE).
