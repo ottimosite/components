@@ -1,0 +1,62 @@
+{
+  "name": "@ottimo/components",
+  "version": "0.1.0",
+  "description": "Design system and shared React components for Ottimo",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles": "./src/styles/index.css",
+    "./tokens": "./src/styles/tokens.css",
+    "./base": "./src/styles/base.css",
+    "./shared": "./src/styles/shared-components.css",
+    "./components": "./src/styles/components.css",
+    "./forms": "./src/styles/forms.css",
+    "./feedback": "./src/styles/feedback.css",
+    "./navigation": "./src/styles/navigation.css",
+    "./data": "./src/styles/data.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --external react --external react-dom --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "storybook": "storybook dev -p 6008",
+    "storybook:build": "storybook build"
+  },
+  "peerDependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^9.1.0",
+    "@storybook/react": "^9.1.0",
+    "@storybook/react-vite": "^9.1.0",
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest-axe": "^3.5.9",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "jest-axe": "^9.0.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "storybook": "^9.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2",
+    "vitest": "^5.0.1"
+  }
+}
